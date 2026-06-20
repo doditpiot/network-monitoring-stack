@@ -1,0 +1,10 @@
+# Author: HAMAILI Ahmed-Imad
+# HTTP targets probed by Blackbox Exporter.
+# Add internal services, routers with web interfaces or public endpoints here.
+
+- targets:
+    - http://grafana:3000/login
+    - http://prometheus:9090/-/ready
+  labels:
+    probe_type: http
+    environment: local-stack

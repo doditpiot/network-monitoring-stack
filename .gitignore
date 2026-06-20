@@ -1,0 +1,20 @@
+# Local runtime data
+*.log
+*.tmp
+.env
+
+# Docker volumes are managed by Docker, not by Git
+prometheus_data/
+grafana_data/
+alertmanager_data/
+
+# Python local files
+__pycache__/
+*.pyc
+.venv/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

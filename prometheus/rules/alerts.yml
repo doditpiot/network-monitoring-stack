@@ -1,0 +1,52 @@
+# Author: HAMAILI Ahmed-Imad
+# Alerting rules for the lab. They are intentionally simple and readable.
+
+groups:
+  - name: stack-health
+    rules:
+      - alert: MonitoringTargetDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Monitoring target is down"
+          description: "The target {{ $labels.job }} / {{ $labels.instance }} has not been scraped successfully for more than one minute."
+
+      - alert: BlackboxProbeFailed
+        expr: probe_success == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Network probe failed"
+          description: "The probe against {{ $labels.instance }} failed. Check the target service, route, DNS or firewall path."
+
+      - alert: HighHttpLatency
+        expr: probe_duration_seconds{job="blackbox-http"} > 1.5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "HTTP probe latency is high"
+          description: "The HTTP probe against {{ $labels.instance }} has been slower than 1.5 seconds for at least two minutes."
+
+  - name: host-health
+    rules:
+      - alert: HostLowDiskSpace
+        expr: (node_filesystem_avail_bytes{fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay"}) * 100 < 15
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Low disk space"
+          description: "Filesystem {{ $labels.mountpoint }} on {{ $labels.instance }} has less than 15% free space."
+
+      - alert: HostHighCpuLoad
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage"
+          description: "CPU usage on {{ $labels.instance }} has been above 85% for five minutes."

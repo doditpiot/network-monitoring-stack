@@ -1,0 +1,12 @@
+# Author: HAMAILI Ahmed-Imad
+# TCP targets probed by Blackbox Exporter.
+# This checks whether a TCP port accepts connections.
+
+- targets:
+    - grafana:3000
+    - prometheus:9090
+    - node-exporter:9100
+    - alertmanager:9093
+  labels:
+    probe_type: tcp
+    environment: local-stack

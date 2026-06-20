@@ -1,0 +1,9 @@
+# Author: HAMAILI Ahmed-Imad
+# Example target file that can be copied into prometheus/file_sd.
+
+- targets:
+    - https://example.org
+    - https://github.com
+  labels:
+    probe_type: http
+    environment: external-example
